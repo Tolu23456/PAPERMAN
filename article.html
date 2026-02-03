@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article - Paperman News</title>
+    <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+    <div class="loader-wrapper" id="loader">
+        <span class="loader"></span>
+    </div>
+
+    <header class="topbar">
+        <a href="index.html"><img src="./assets/PAPERman_logov2.png" alt="Paperman Logo" class="logo"></a>
+    </header>
+
+    <div id="article-page">
+        <img id="art-img" src="" alt="" class="article-img">
+        <div class="article-content">
+            <button class="back-btn" onclick="window.history.back()">← Back</button>
+            <span id="art-meta" class="meta"></span>
+            <h1 id="art-title"></h1>
+            <div id="art-body">
+                <p>Loading full content...</p>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loader = document.getElementById('loader');
+            const data = JSON.parse(localStorage.getItem('currentArticle'));
+
+            if (data) {
+                document.getElementById('art-title').innerText = data.title;
+                document.getElementById('art-img').src = data.image;
+                document.getElementById('art-meta').innerText = data.meta;
+                // In a real app, we'd fetch the full body. Here we show the summary + placeholder
+                document.getElementById('art-body').querySelector('p').innerText = data.content + " ...";
+            }
+
+            setTimeout(() => {
+                loader.classList.add('fade-out');
+            }, 600);
+        });
+    </script>
+</body>
+</html>

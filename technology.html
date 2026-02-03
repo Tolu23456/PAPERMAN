@@ -7,6 +7,10 @@
     <link rel="stylesheet" href="./styles/main.css">
 </head>
 <body>
+    <div class="loader-wrapper" id="loader">
+        <span class="loader"></span>
+    </div>
+
     <header class="topbar">
         <a href="index.html"><img src="./assets/PAPERman_logov2.png" alt="Paperman Logo" class="logo"></a>
     </header>
@@ -52,5 +56,31 @@
             <small>Settings</small>
         </button>
     </nav>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.classList.add('fade-out');
+            }, 600);
+
+            document.querySelectorAll('.news-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const title = card.querySelector('h2').innerText;
+                    const image = card.querySelector('img').src;
+                    const meta = card.querySelector('.news-meta').innerText;
+                    const content = card.querySelector('p').innerText;
+
+                    const articleData = { title, image, meta, content };
+                    localStorage.setItem('currentArticle', JSON.stringify(articleData));
+                    
+                    loader.classList.remove('fade-out');
+                    setTimeout(() => {
+                        window.location.href = 'article.html';
+                    }, 500);
+                });
+            });
+        });
+    </script>
 </body>
 </html>
